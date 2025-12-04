@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<persistence
+    xmlns="https://jakarta.ee/xml/ns/persistence"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    version="3.0">
+    <persistence-unit name="puPortfolioReceitas" transaction-type="RESOURCE_LOCAL">
+        <class>model.Categoria</class>
+        <class>model.Receita</class>
+        <class>model.Usuario</class>
+        <properties>
+            <!-- reverted to embedded driver -->
+            <property name="jakarta.persistence.jdbc.driver" value="org.apache.derby.jdbc.EmbeddedDriver" />
+            <property name="jakarta.persistence.jdbc.url" value="jdbc:derby:C:\\Users\\maria\\OneDrive\\Desktop\\ProjetoProgressao\\AppPortfolioReceitas\\derby\\AppPortfolioReceitas;create=true" />
+            <property name="jakarta.persistence.jdbc.user" value="app" />
+            <property name="jakarta.persistence.jdbc.password" value="derby" />
+
+            <property name="eclipselink.ddl-generation" value="create-tables" />
+            <property name="eclipselink.ddl-generation.output-mode" value="database" />
+        </properties>
+    </persistence-unit>
+</persistence>

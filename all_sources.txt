@@ -1,0 +1,14 @@
+c:\Users\maria\OneDrive\Desktop\ProjetoProgressao\AppPortfolioReceitas\src\module-info.java
+c:\Users\maria\OneDrive\Desktop\ProjetoProgressao\AppPortfolioReceitas\src\main\Main.java
+c:\Users\maria\OneDrive\Desktop\ProjetoProgressao\AppPortfolioReceitas\src\model\Categoria.java
+c:\Users\maria\OneDrive\Desktop\ProjetoProgressao\AppPortfolioReceitas\src\model\CategoriaService.java
+c:\Users\maria\OneDrive\Desktop\ProjetoProgressao\AppPortfolioReceitas\src\model\EmailSender.java
+c:\Users\maria\OneDrive\Desktop\ProjetoProgressao\AppPortfolioReceitas\src\model\Receita.java
+c:\Users\maria\OneDrive\Desktop\ProjetoProgressao\AppPortfolioReceitas\src\model\ReceitaService.java
+c:\Users\maria\OneDrive\Desktop\ProjetoProgressao\AppPortfolioReceitas\src\model\Usuario.java
+c:\Users\maria\OneDrive\Desktop\ProjetoProgressao\AppPortfolioReceitas\src\model\UsuarioService.java
+c:\Users\maria\OneDrive\Desktop\ProjetoProgressao\AppPortfolioReceitas\src\persistence\CategoriaDAO.java
+c:\Users\maria\OneDrive\Desktop\ProjetoProgressao\AppPortfolioReceitas\src\persistence\InterfaceDAO.java
+c:\Users\maria\OneDrive\Desktop\ProjetoProgressao\AppPortfolioReceitas\src\persistence\PersistenceFactory.java
+c:\Users\maria\OneDrive\Desktop\ProjetoProgressao\AppPortfolioReceitas\src\persistence\ReceitaDAO.java
+c:\Users\maria\OneDrive\Desktop\ProjetoProgressao\AppPortfolioReceitas\src\persistence\UsuarioDAO.java
