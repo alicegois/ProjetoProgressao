@@ -8,6 +8,10 @@ import java.awt.*;
 import java.util.List;
 import javax.swing.table.DefaultTableModel;
 
+// TelaListarReceita: JPanel que exibe todas as receitas em uma tabela.
+// - Consulta o banco usando ReceitaDAO.buscarTodos()
+// - Preenche um DefaultTableModel com colunas ID, Nome, Categoria e Favorita
+// - Permite atualizar a lista e retornar à tela anterior
 public class TelaListarReceita extends JPanel {
 
 	private static final long serialVersionUID = 1L;
@@ -47,6 +51,7 @@ public class TelaListarReceita extends JPanel {
         btnVoltar.addActionListener(e -> parentFrame.trocarTela(new JPanel()));
 	}
     
+    // Carrega todas as receitas do banco e atualiza o modelo da tabela
     private void carregarListaReceitas() {
         try {
             ReceitaDAO dao = new ReceitaDAO();

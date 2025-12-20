@@ -9,6 +9,11 @@ import jakarta.persistence.PersistenceException;
 import jakarta.persistence.Query;
 import model.Receita;
 
+// DAO for Receita entity.
+// Responsibilities:
+// - Implement basic CRUD operations using JPA EntityManager
+// - Manage transactions for each operation (begin/commit/close)
+// - Provide helper queries to search by name (contains and exact match)
 public class ReceitaDAO implements InterfaceDAO<Receita> {
 
     private static final EntityManagerFactory factory = PersistenceFactory.getPersistenceFactory();

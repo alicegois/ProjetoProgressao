@@ -8,6 +8,10 @@ import java.awt.*;
 import java.util.List;
 import javax.swing.table.DefaultTableModel;
 
+// TelaBuscarReceitaNome: painel para pesquisar receitas por nome ou termo.
+// - Solicita um termo de busca e usa ReceitaDAO.buscarPorNome(termo)
+// - Mostra os resultados em uma tabela (ID, Nome, Categoria, Favorita)
+// - Possui botão de voltar para retornar à tela anterior
 public class TelaBuscarReceitaNome extends JPanel {
 
 	private static final long serialVersionUID = 1L;
@@ -56,6 +60,7 @@ public class TelaBuscarReceitaNome extends JPanel {
         btnVoltar.addActionListener(e -> parentFrame.trocarTela(new JPanel()));
 	}
     
+    // Realiza a busca por termo e preenche a tabela de resultados
     private void buscarReceitasPorNome() {
         String termo = txtNome.getText().trim();
         model.setRowCount(0); 
@@ -67,7 +72,7 @@ public class TelaBuscarReceitaNome extends JPanel {
 
         try {
             ReceitaDAO dao = new ReceitaDAO();
-            // Utiliza o helper buscarPorNome do ReceitaDAO que você forneceu
+            // Utiliza o helper buscarPorNome do ReceitaDAO
             List<Receita> receitas = dao.buscarPorNome(termo); 
 
             if (receitas != null && !receitas.isEmpty()) {

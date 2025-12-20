@@ -1,3 +1,9 @@
+// Utility class responsible for sending HTML emails via SMTP using Jakarta Mail.
+// Notes:
+// - Reads sender address from environment variable EMAIL_SENDER (fallback to a default address)
+// - Reads SMTP credential from environment variable EMAIL_APP_PASSWORD (required)
+// - Configured for Gmail SMTP over SSL (host smtp.gmail.com, port 465) by default
+// - Returns boolean success/failure and prints debug information on failure
 package model;
 
 import java.util.Properties;

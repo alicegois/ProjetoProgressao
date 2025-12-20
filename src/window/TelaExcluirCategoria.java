@@ -7,6 +7,10 @@ import javax.swing.*;
 import java.awt.*;
 import java.util.Optional;
 
+// TelaExcluirCategoria: painel que permite buscar uma categoria por ID e removê-la do banco.
+// - Faz busca por ID usando CategoriaDAO.buscar
+// - Mostra detalhes e habilita botão de confirmação de exclusão
+// - Trata confirmação do usuário e chama CategoriaDAO.remover
 public class TelaExcluirCategoria extends JPanel {
 
 	private static final long serialVersionUID = 1L;
@@ -28,19 +32,19 @@ public class TelaExcluirCategoria extends JPanel {
         JLabel lblTitulo = new JLabel("EXCLUIR CATEGORIA");
         lblTitulo.setFont(new Font("Tahoma", Font.BOLD, 16));
         gbc.gridx = 0; gbc.gridy = 0; gbc.gridwidth = 3;
-        add(lblTitulo, gbc);
+        add(lblTitulo);
 
         // Campo de Busca
 		gbc.gridwidth = 1;
         gbc.gridx = 0; gbc.gridy = 1;
-        add(new JLabel("ID da Categoria:"), gbc);
+        add(new JLabel("ID da Categoria:"));
         txtIdCategoria = new JTextField(10);
         gbc.gridx = 1; gbc.gridy = 1;
-        add(txtIdCategoria, gbc);
+        add(txtIdCategoria);
         
         JButton btnBuscar = new JButton("BUSCAR");
         gbc.gridx = 2; gbc.gridy = 1;
-        add(btnBuscar, gbc);
+        add(btnBuscar);
 
         // Painel de Detalhes
         pnlDetalhes = new JPanel(new GridLayout(2, 1));
@@ -51,7 +55,7 @@ public class TelaExcluirCategoria extends JPanel {
         gbc.gridwidth = 3;
         gbc.fill = GridBagConstraints.BOTH;
         gbc.weighty = 1.0;
-        add(pnlDetalhes, gbc);
+        add(pnlDetalhes);
         gbc.weighty = 0;
 
         // Botões
@@ -74,6 +78,7 @@ public class TelaExcluirCategoria extends JPanel {
         btnVoltar.addActionListener(e -> parentFrame.trocarTela(new JPanel()));
 	}
     
+    // Busca a categoria pelo ID informado e exibe detalhes
     private void buscarCategoria() {
         pnlDetalhes.removeAll();
         btnExcluir.setEnabled(false);
@@ -104,6 +109,7 @@ public class TelaExcluirCategoria extends JPanel {
         pnlDetalhes.repaint();
     }
     
+    // Realiza a exclusão após confirmação do usuário
     private void excluirCategoria() {
         if (categoriaEncontrada != null) {
             int confirm = JOptionPane.showConfirmDialog(this, 

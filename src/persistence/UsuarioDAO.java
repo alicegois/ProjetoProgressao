@@ -9,6 +9,11 @@ import jakarta.persistence.PersistenceException;
 import jakarta.persistence.Query;
 import model.Usuario;
 
+// UsuarioDAO: implementação do padrão DAO para a entidade Usuario.
+// Responsabilidades:
+// - Gerenciar operações CRUD (criar, atualizar, remover, buscar por id, buscar todos)
+// - Fornecer helper buscarPorEmail para localizar usuário pelo email (case-insensitive)
+// - Cada método abre/fecha um EntityManager e controla transações quando necessário
 public class UsuarioDAO implements InterfaceDAO<Usuario> {
 
     private static final EntityManagerFactory factory = PersistenceFactory.getPersistenceFactory();
@@ -85,8 +90,7 @@ public class UsuarioDAO implements InterfaceDAO<Usuario> {
         return null;
     }
     
-    // ... (código existente)
-
+    // Busca um usuário pelo email (case-insensitive). Retorna Optional.empty() se não achar.
     public Optional<Usuario> buscarPorEmail(String email) {
         EntityManager entityManager = factory.createEntityManager();
         try {
@@ -106,6 +110,6 @@ public class UsuarioDAO implements InterfaceDAO<Usuario> {
         }
     }
     
-// ... (restante do código)
+// ... restante do código (se houver) ...
 
 }

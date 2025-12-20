@@ -6,6 +6,12 @@ import model.Receita;
 import javax.swing.*;
 import java.awt.*;
 
+// TelaExcluirReceita: painel que permite buscar uma receita por ID e excluí-la do banco.
+// Fluxo:
+// 1) O usuário informa um ID e clica em BUSCAR -> chama ReceitaDAO.buscar(id)
+// 2) Se encontrada, a receita é exibida no painel de detalhes e o botão CONFIRMAR EXCLUSÃO é habilitado
+// 3) Ao confirmar, é exibida uma caixa de diálogo de confirmação; se confirmado, chama ReceitaDAO.remover
+// 4) Em caso de erro, uma mensagem de erro é mostrada ao usuário
 public class TelaExcluirReceita extends JPanel {
 
 	private static final long serialVersionUID = 1L;
@@ -26,19 +32,19 @@ public class TelaExcluirReceita extends JPanel {
         JLabel lblTitulo = new JLabel("EXCLUIR RECEITA", SwingConstants.CENTER);
         lblTitulo.setFont(new Font("Tahoma", Font.BOLD, 16));
         gbc.gridx = 0; gbc.gridy = 0; gbc.gridwidth = 3;
-        add(lblTitulo, gbc);
+        add(lblTitulo);
 
         // Campo de Busca
 		gbc.gridwidth = 1;
         gbc.gridx = 0; gbc.gridy = 1;
-        add(new JLabel("ID da Receita:"), gbc);
+        add(new JLabel("ID da Receita:"));
         txtIdReceita = new JTextField(10);
         gbc.gridx = 1; gbc.gridy = 1;
-        add(txtIdReceita, gbc);
+        add(txtIdReceita);
         
         JButton btnBuscar = new JButton("BUSCAR");
         gbc.gridx = 2; gbc.gridy = 1;
-        add(btnBuscar, gbc);
+        add(btnBuscar);
 
         // Painel de Detalhes 
         pnlDetalhes = new JPanel(new GridLayout(4, 1));
@@ -49,7 +55,7 @@ public class TelaExcluirReceita extends JPanel {
         gbc.gridwidth = 3;
         gbc.fill = GridBagConstraints.BOTH;
         gbc.weighty = 1.0;
-        add(pnlDetalhes, gbc);
+        add(pnlDetalhes);
         gbc.weighty = 0;
 
         // Botões
@@ -63,7 +69,7 @@ public class TelaExcluirReceita extends JPanel {
         
         gbc.gridx = 0; gbc.gridy = 3;
         gbc.gridwidth = 3;
-        add(pnlBotoes, gbc);
+        add(pnlBotoes);
         
         // --- LÓGICA FUNCIONAL ---
         btnBuscar.addActionListener(e -> buscarReceita());
@@ -71,6 +77,7 @@ public class TelaExcluirReceita extends JPanel {
         btnVoltar.addActionListener(e -> parentFrame.trocarTela(new JPanel()));
 	}
     
+    // Busca a receita pelo ID informado e preenche o painel de detalhes
     private void buscarReceita() {
         pnlDetalhes.removeAll();
         btnExcluir.setEnabled(false);
@@ -103,6 +110,7 @@ public class TelaExcluirReceita extends JPanel {
         pnlDetalhes.repaint();
     }
     
+    // Solicita confirmação e exclui a receita encontrada
     private void excluirReceita() {
         if (receitaEncontrada != null) {
             int confirm = JOptionPane.showConfirmDialog(this, 

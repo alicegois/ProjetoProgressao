@@ -6,6 +6,13 @@ import model.Usuario; // Assumindo a existência da classe model.Usuario
 import javax.swing.*;
 import java.awt.*;
 
+// TelaCadastroUsuario: painel para cadastrar novos usuários no sistema.
+// - Valida campos obrigatórios (nome, email, senha)
+// - Possui confirmação de senha para evitar digitação incorreta
+// - Verifica se o email já está cadastrado (UsuarioDAO.buscarPorEmail)
+// - Persiste o usuário via UsuarioDAO.criar
+// Observação de segurança: as senhas são armazenadas em texto plano nesta versão;
+// recomenda-se aplicar hash (bcrypt/argon2) antes de persistir em produção.
 public class TelaCadastroUsuario extends JPanel {
 
 	private static final long serialVersionUID = 1L;

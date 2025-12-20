@@ -34,7 +34,7 @@ public class Usuario {
        this.senha = senha;
    }
 
-   // lendo os valores dos atributos
+   // Getters - leitura dos valores dos atributos
    public Long getId() {
        return id;
    }
@@ -47,7 +47,7 @@ public class Usuario {
    public String getSenha() {
        return senha;
    }
-   //o método set é oq permite a alteração dos dados
+   // Setters - permitem alteração dos dados (usados pelo JPA e pela aplicação)
    public void setId(Long id) {
        this.id = id;
    }
@@ -60,7 +60,7 @@ public class Usuario {
    public void setSenha(String senha) {
        this.senha = senha;
    }
-   //retorna uma representação em String do objeto, tornando-o legível no console
+   // Retorna uma representação em String do objeto, útil para logs e listagens
    @Override
    public String toString() {
        return "ID: " + id + ", Nome: " + nome + ", Email: " + email;

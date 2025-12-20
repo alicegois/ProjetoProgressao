@@ -22,7 +22,7 @@ public class Receita {
     @JoinColumn(name = "categoria_id")
     private Categoria categoria;
 
-    private boolean favoritar;
+    private boolean favoritar; // if true, this recipe is in the "favorites" list
 
     // Construtor padrão exigido pelo JPA
     public Receita() {}
@@ -87,6 +87,7 @@ public class Receita {
 
     @Override
     public String toString() {
+        // Human-readable representation used by console UI
         return "ID: " + id +
                "\nNome: " + nome +
                "\nCategoria: " + (categoria != null ? categoria.getNome() : "N/A") +

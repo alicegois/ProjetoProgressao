@@ -22,6 +22,8 @@ public class CategoriaDAO implements InterfaceDAO<Categoria> {
             entityManager.getTransaction().commit();
         } catch (PersistenceException e) {
             e.printStackTrace();
+            try { if (entityManager.getTransaction().isActive()) entityManager.getTransaction().rollback(); } catch (Exception ex) { }
+            throw e; 
         } finally {
             entityManager.close();
         }
@@ -36,6 +38,8 @@ public class CategoriaDAO implements InterfaceDAO<Categoria> {
             entityManager.getTransaction().commit();
         } catch (PersistenceException e) {
             e.printStackTrace();
+            try { if (entityManager.getTransaction().isActive()) entityManager.getTransaction().rollback(); } catch (Exception ex) { }
+            throw e;
         } finally {
             entityManager.close();
         }
@@ -46,6 +50,16 @@ public class CategoriaDAO implements InterfaceDAO<Categoria> {
         EntityManager entityManager = factory.createEntityManager();
         try {
             entityManager.getTransaction().begin();
+           
+            Query countQuery = entityManager.createQuery("select count(r) from Receita r where r.categoria.id = :cid");
+            countQuery.setParameter("cid", objeto.getId());
+            Long vinculadas = (Long) countQuery.getSingleResult();
+            if (vinculadas != null && vinculadas > 0) {
+               
+                entityManager.getTransaction().rollback();
+                throw new PersistenceException("Categoria vinculada a " + vinculadas + " receita(s). Remoção não permitida.");
+            }
+
             Categoria objetoPersistente = entityManager.find(Categoria.class, objeto.getId());
             if (objetoPersistente != null) {
                 entityManager.remove(objetoPersistente);
@@ -53,6 +67,12 @@ public class CategoriaDAO implements InterfaceDAO<Categoria> {
             entityManager.getTransaction().commit();
         } catch (PersistenceException e) {
             e.printStackTrace();
+            try {
+                if (entityManager.getTransaction().isActive()) entityManager.getTransaction().rollback();
+            } catch (Exception ex) {
+                // ignore
+            }
+            throw e;
         } finally {
             entityManager.close();
         }
@@ -85,7 +105,7 @@ public class CategoriaDAO implements InterfaceDAO<Categoria> {
         return null;
     }
 
-    // Helper: busca categorias cujo nome contenha o termo (case-insensitive)
+   
     public List<Categoria> buscarPorNome(String termo) {
         EntityManager entityManager = factory.createEntityManager();
         try {
@@ -103,7 +123,7 @@ public class CategoriaDAO implements InterfaceDAO<Categoria> {
         }
     }
 
-    // Helper: encontra categoria pelo nome exato (case-insensitive)
+
     public Optional<Categoria> buscarPorNomeExato(String nome) {
         EntityManager entityManager = factory.createEntityManager();
         try {

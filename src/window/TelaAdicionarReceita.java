@@ -8,97 +8,104 @@ import model.Receita;
 import javax.swing.*;
 import java.awt.*;
 import java.util.List;
-import java.util.stream.Collectors;
 
 public class TelaAdicionarReceita extends JPanel {
 
 	private static final long serialVersionUID = 1L;
     private final JanelaPrincipal parentFrame;
     private JTextField txtNomeReceita;
-    private JComboBox<Categoria> cmbCategoria; // Tipo alterado para Categoria
+    private JComboBox<Categoria> cmbCategoria;
     private JTextArea txtIngredientes;
     private JTextArea txtModoPreparo;
 
 	public TelaAdicionarReceita(JanelaPrincipal parent) {
         this.parentFrame = parent;
-        
-		setLayout(new GridBagLayout());
-		GridBagConstraints gbc = new GridBagConstraints();
-		gbc.insets = new Insets(5, 5, 5, 5);
-		gbc.fill = GridBagConstraints.HORIZONTAL;
-        
+        setLayout(new BorderLayout(10,10));
+
         JLabel lblTitulo = new JLabel("ADICIONAR NOVA RECEITA", SwingConstants.CENTER);
         lblTitulo.setFont(new Font("Tahoma", Font.BOLD, 16));
-        gbc.gridx = 0; gbc.gridy = 0; gbc.gridwidth = 2;
-        add(lblTitulo, gbc);
+        add(lblTitulo, BorderLayout.NORTH);
+
+        JPanel pnlCentro = new JPanel();
+        pnlCentro.setLayout(new BoxLayout(pnlCentro, BoxLayout.Y_AXIS));
+        pnlCentro.setBorder(BorderFactory.createEmptyBorder(10,10,10,10));
 
         // Nome
-        gbc.gridwidth = 1;
-        gbc.gridx = 0; gbc.gridy = 1; add(new JLabel("Nome:"), gbc);
-        txtNomeReceita = new JTextField(25);
-        gbc.gridx = 1; gbc.gridy = 1; add(txtNomeReceita, gbc);
+        JPanel pnlNome = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 5));
+        pnlNome.add(new JLabel("Nome:"));
+        txtNomeReceita = new JTextField(30);
+        pnlNome.add(txtNomeReceita);
+        pnlCentro.add(pnlNome);
 
         // Categoria
-        gbc.gridx = 0; gbc.gridy = 2; add(new JLabel("Categoria:"), gbc);
+        JPanel pnlCat = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 5));
+        pnlCat.add(new JLabel("Categoria:"));
         cmbCategoria = new JComboBox<>();
-        carregarCategorias(cmbCategoria); // Chama o método para popular
-        gbc.gridx = 1; gbc.gridy = 2; add(cmbCategoria, gbc);
-        
+        carregarCategorias(cmbCategoria);
+        pnlCat.add(cmbCategoria);
+        pnlCentro.add(pnlCat);
+
         // Ingredientes
-        gbc.gridx = 0; gbc.gridy = 3; gbc.anchor = GridBagConstraints.NORTHWEST; add(new JLabel("Ingredientes:"), gbc);
-        txtIngredientes = new JTextArea(6, 25);
-        JScrollPane scrollIngredientes = new JScrollPane(txtIngredientes);
-        gbc.gridx = 1; gbc.gridy = 3; gbc.weighty = 0.5; gbc.fill = GridBagConstraints.BOTH; add(scrollIngredientes, gbc);
-        gbc.weighty = 0; gbc.anchor = GridBagConstraints.CENTER; gbc.fill = GridBagConstraints.HORIZONTAL;
+        JPanel pnlIngLabel = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 0));
+        pnlIngLabel.add(new JLabel("Ingredientes:"));
+        pnlCentro.add(pnlIngLabel);
+        txtIngredientes = new JTextArea(6, 40);
+        txtIngredientes.setLineWrap(true);
+        txtIngredientes.setWrapStyleWord(true);
+        pnlCentro.add(new JScrollPane(txtIngredientes));
 
         // Modo de Preparo
-        gbc.gridx = 0; gbc.gridy = 4; gbc.anchor = GridBagConstraints.NORTHWEST; add(new JLabel("Modo de Preparo:"), gbc);
-        txtModoPreparo = new JTextArea(8, 25);
-        JScrollPane scrollPreparo = new JScrollPane(txtModoPreparo);
-        gbc.gridx = 1; gbc.gridy = 4; gbc.weighty = 1.0; gbc.fill = GridBagConstraints.BOTH; add(scrollPreparo, gbc);
-        gbc.weighty = 0; gbc.fill = GridBagConstraints.HORIZONTAL;
+        JPanel pnlPrepLabel = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 0));
+        pnlPrepLabel.add(new JLabel("Modo de Preparo:"));
+        pnlCentro.add(pnlPrepLabel);
+        txtModoPreparo = new JTextArea(8, 40);
+        txtModoPreparo.setLineWrap(true);
+        txtModoPreparo.setWrapStyleWord(true);
+        pnlCentro.add(new JScrollPane(txtModoPreparo));
+
+        add(pnlCentro, BorderLayout.CENTER);
 
         // Botões
+        JPanel pnlBotoes = new JPanel(new FlowLayout(FlowLayout.CENTER, 10, 10));
         JButton btnSalvar = new JButton("SALVAR RECEITA");
         JButton btnLimpar = new JButton("LIMPAR");
         JButton btnVoltar = new JButton("VOLTAR");
-        
-        JPanel pnlBotoes = new JPanel();
         pnlBotoes.add(btnSalvar);
         pnlBotoes.add(btnLimpar);
         pnlBotoes.add(btnVoltar);
-        
-        gbc.gridx = 0; gbc.gridy = 5; gbc.gridwidth = 2;
-        add(pnlBotoes, gbc);
-        
-        // --- LÓGICA FUNCIONAL ---
+        add(pnlBotoes, BorderLayout.SOUTH);
+
+        // Ações dos botões
         btnSalvar.addActionListener(e -> salvarReceita());
         btnLimpar.addActionListener(e -> limparCampos());
         btnVoltar.addActionListener(e -> parentFrame.trocarTela(new JPanel()));
-	}
-    
+    }
+
+    // Carrega categorias do banco e popula o JComboBox
     private void carregarCategorias(JComboBox<Categoria> cmb) {
         cmb.removeAllItems();
         try {
             List<Categoria> categorias = new CategoriaDAO().buscarTodos();
             if (categorias != null && !categorias.isEmpty()) {
-                cmb.addItem(null); // Opção vazia
-                categorias.forEach(cmb::addItem);
+                Categoria placeholder = new Categoria(); placeholder.setNome("-- Selecione --");
+                cmb.addItem(placeholder);
+                for (Categoria c : categorias) cmb.addItem(c);
             } else {
-                cmb.addItem(new Categoria() {{ setNome("Nenhuma categoria encontrada"); }});
+                Categoria none = new Categoria(); none.setNome("Nenhuma categoria encontrada");
+                cmb.addItem(none);
             }
         } catch (Exception e) {
             JOptionPane.showMessageDialog(this, "Erro ao carregar categorias: " + e.getMessage(), "Erro", JOptionPane.ERROR_MESSAGE);
         }
     }
-    
+
     private void salvarReceita() {
         String nome = txtNomeReceita.getText().trim();
         String ingredientes = txtIngredientes.getText().trim();
         String preparo = txtModoPreparo.getText().trim();
         Categoria categoria = (Categoria) cmbCategoria.getSelectedItem();
-        
-        if (nome.isEmpty() || ingredientes.isEmpty() || preparo.isEmpty() || categoria == null) {
+
+        if (nome.isEmpty() || ingredientes.isEmpty() || preparo.isEmpty() || categoria == null || (categoria.getId() == null && "-- Selecione --".equals(categoria.getNome()))) {
             JOptionPane.showMessageDialog(this, "Preencha o Nome, Ingredientes, Modo de Preparo e selecione uma Categoria.", "Erro", JOptionPane.ERROR_MESSAGE);
             return;
         }
@@ -109,21 +116,19 @@ public class TelaAdicionarReceita extends JPanel {
             novaReceita.setIngredientes(ingredientes);
             novaReceita.setModoPreparo(preparo);
             novaReceita.setCategoria(categoria);
-            
+
             new ReceitaDAO().criar(novaReceita);
-            
             JOptionPane.showMessageDialog(this, "Receita salva com sucesso!", "Sucesso", JOptionPane.INFORMATION_MESSAGE);
             limparCampos();
-
         } catch (Exception ex) {
             JOptionPane.showMessageDialog(this, "Erro ao salvar receita: " + ex.getMessage(), "Erro de Persistência", JOptionPane.ERROR_MESSAGE);
         }
     }
-    
+
     private void limparCampos() {
         txtNomeReceita.setText("");
         txtIngredientes.setText("");
         txtModoPreparo.setText("");
-        cmbCategoria.setSelectedIndex(0);
+        if (cmbCategoria.getItemCount() > 0) cmbCategoria.setSelectedIndex(0);
     }
 }

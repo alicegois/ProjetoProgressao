@@ -14,6 +14,7 @@
             <property name="jakarta.persistence.jdbc.user" value="app" />
             <property name="jakarta.persistence.jdbc.password" value="derby" />
 
+            <!-- Changed: stop dropping DB on each startup. Use create-tables for development; in production set to 'none' or remove this property. -->
             <property name="eclipselink.ddl-generation" value="create-tables" />
             <property name="eclipselink.ddl-generation.output-mode" value="database" />
         </properties>

@@ -14,6 +14,9 @@ public class Categoria {
 
    private String nome;
 
+   // New field: descricao
+   private String descricao;
+
    // Construtor padrão (JPA exige um construtor sem argumentos)
    public Categoria() {}
    // Construtor para criação de objetos (sem id, será gerado)
@@ -40,8 +43,17 @@ public class Categoria {
    public void setNome(String nome) {
        this.nome = nome;
    }
+
+   // Descricao getter/setter
+   public String getDescricao() {
+       return descricao;
+   }
+
+   public void setDescricao(String descricao) {
+       this.descricao = descricao;
+   }
    @Override
    public String toString() {
-       return "ID: " + id + ", Nome: " + nome;
+       return "ID: " + id + ", Nome: " + nome + (descricao != null && !descricao.isEmpty() ? ", Descricao: " + descricao : "");
    }
 }

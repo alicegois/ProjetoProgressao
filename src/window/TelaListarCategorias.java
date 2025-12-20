@@ -72,6 +72,7 @@ public class TelaListarCategorias extends JPanel {
                     model.addRow(new Object[]{
                         c.getId(),
                         c.getNome(),
+                        c.getDescricao() != null ? c.getDescricao() : ""
                     });
                 }
             } else {

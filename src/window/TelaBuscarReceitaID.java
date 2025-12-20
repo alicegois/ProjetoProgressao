@@ -6,6 +6,10 @@ import model.Receita;
 import javax.swing.*;
 import java.awt.*;
 
+// TelaBuscarReceitaID: painel que permite ao usuário buscar uma receita pelo seu ID
+// - Possui campo de texto para inserir o ID e botão BUSCAR
+// - Exibe os detalhes da receita em uma área de texto (não editável)
+// - Usa ReceitaDAO.buscar(id) para recuperar a receita do banco
 public class TelaBuscarReceitaID extends JPanel {
 
 	private static final long serialVersionUID = 1L;
@@ -29,7 +33,7 @@ public class TelaBuscarReceitaID extends JPanel {
         JButton btnBuscar = new JButton("BUSCAR");
         pnlBusca.add(btnBuscar);
         
-        // Área de Detalhes
+        // Área de Detalhes (não editável)
         txtDetalhes = new JTextArea(15, 50);
         txtDetalhes.setEditable(false);
         txtDetalhes.setText("Detalhes da receita serão exibidos aqui.");
@@ -42,17 +46,17 @@ public class TelaBuscarReceitaID extends JPanel {
         
         add(pnlCentral, BorderLayout.CENTER);
 
-        // Painel de Botões
+        // Botões
         JPanel pnlBotoes = new JPanel();
         JButton btnVoltar = new JButton("VOLTAR");
         pnlBotoes.add(btnVoltar);
         add(pnlBotoes, BorderLayout.SOUTH);
         
-        // --- LÓGICA FUNCIONAL ---
         btnBuscar.addActionListener(e -> buscarReceita());
         btnVoltar.addActionListener(e -> parentFrame.trocarTela(new JPanel()));
 	}
     
+    // Busca a receita pelo ID informado e exibe os detalhes no campo de texto
     private void buscarReceita() {
         try {
             Long id = Long.parseLong(txtId.getText());
@@ -62,7 +66,7 @@ public class TelaBuscarReceitaID extends JPanel {
             if (receita != null) {
                 String detalhes = formatarDetalhesReceita(receita);
                 txtDetalhes.setText(detalhes);
-                txtDetalhes.setCaretPosition(0); // Volta ao topo
+                txtDetalhes.setCaretPosition(0); // volta ao topo
             } else {
                 txtDetalhes.setText("Receita com ID " + id + " não encontrada.");
             }
@@ -74,6 +78,7 @@ public class TelaBuscarReceitaID extends JPanel {
         }
     }
     
+    // Formata os dados da receita para apresentação no campo de texto
     private String formatarDetalhesReceita(Receita r) {
         return "--- DETALHES DA RECEITA ---\n\n" +
                "ID: " + r.getId() + "\n" +

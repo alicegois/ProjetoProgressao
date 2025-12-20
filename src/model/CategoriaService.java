@@ -6,7 +6,9 @@ import java.util.Optional;
 
 import persistence.CategoriaDAO;
 
-//essa classe gerencia todas as operações relacionadas às categorias de receitas
+// Camada de serviço para Categoria - contém lógica de negócio e validações
+// - Usa CategoriaDAO para realizar operações de persistência
+// - Garante nomes de categoria únicos através de nomeExiste
 public class CategoriaService {
 
     private CategoriaDAO categoriaDAO;
@@ -15,7 +17,7 @@ public class CategoriaService {
         this.categoriaDAO = new CategoriaDAO();
     }
 
-    //responsavel por adicionar uma nova categoria
+    // Responsável por adicionar uma nova categoria após verificar a unicidade
     public Categoria adicionarCategoria(String nome) {
         if (nomeExiste(nome)) {
             return null;
@@ -25,18 +27,19 @@ public class CategoriaService {
         return novaCategoria;
     }
 
+    // Retorna todas as categorias (nunca null)
     public List<Categoria> listarCategorias() {
         List<Categoria> lista = categoriaDAO.buscarTodos();
         return lista != null ? lista : new ArrayList<>();
     }
 
-    //buscando a categoria pelo seu id
+    // Encontra uma categoria por id
     public Optional<Categoria> buscarCategoriaPorId(long id) {
         Categoria c = categoriaDAO.buscar(id);
         return Optional.ofNullable(c);
     }
 
-    //removendo uma categoria pelo seu id
+    // Remove uma categoria se ela existir
     public boolean removerCategoria(long id) {
         Categoria c = categoriaDAO.buscar(id);
         if (c != null) {
@@ -46,7 +49,7 @@ public class CategoriaService {
         return false;
     }
 
-    //verificando se já existe uma categoria com o nome fornecido
+    // Verifica se um nome de categoria já existe (case-insensitive)
     public boolean nomeExiste(String nome) {
         if (nome == null) return false;
         return categoriaDAO.buscarPorNomeExato(nome).isPresent();

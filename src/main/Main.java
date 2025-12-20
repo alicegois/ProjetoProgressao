@@ -12,36 +12,38 @@ import model.ReceitaService;
 import model.Usuario;
 import model.UsuarioService;
 
-//essa classe é responsável por gerenciar a interface do terminal
+// Main (console) - interface de terminal do aplicativo Portfólio de Receitas.
+// - Fornece menus para cadastro/autenticação de usuário, categorias, receitas e favoritos.
+// - Delega operações de negócio para as classes de serviço (UsuarioService, CategoriaService, ReceitaService).
 public class Main {
 
     private static Scanner scanner = new Scanner(System.in);
 
-    // gerenciando os dados com o serviço
+    // Instâncias do serviço usadas para realizar operações (persistência via DAOs internos aos serviços)
     private static UsuarioService usuarioService = new UsuarioService();
     private static CategoriaService categoriaService = new CategoriaService();
     private static ReceitaService receitaService = new ReceitaService();
-    private static Usuario usuarioLogado = null;
+    private static Usuario usuarioLogado = null; // usuário atualmente autenticado; null quando ninguém está logado
 
-    //a execuçao começa aqui
+    // Ponto de entrada da aplicação (console)
     public static void main(String[] args) {
         System.out.println("bem-vindo ao Portfólio de Receitas!");
 
         int opcaoInicial;
         do {
-            exibirMenuInicial();
-            opcaoInicial = obterEscolhaUsuario();
+            exibirMenuInicial(); // exibe o menu inicial
+            opcaoInicial = obterEscolhaUsuario(); // lê a seleção do usuário
 
             switch (opcaoInicial) {
                 case 1:
-                    cadastrarUsuario();
+                    cadastrarUsuario(); // fluxo de cadastro
                     break;
                 case 2:
-                    autenticarUsuario();
+                    autenticarUsuario(); // fluxo de login
                     break;
                 case 3:
                     if (usuarioLogado != null) {
-                        exibirMenuPrincipal();
+                        exibirMenuPrincipal(); // se já estiver logado, entra no menu principal
                     } else {
                         System.out.println("Por favor, faça login primeiro.");
                     }
@@ -59,15 +61,16 @@ public class Main {
 
     // --- MÉTODOS DE EXIBIÇÃO ---
 
+    // Exibe as opções do menu inicial (cadastrar, login, visualização)
     private static void exibirMenuInicial() {
         System.out.println("\n--- Menu Inicial ---");
         System.out.println("1. Cadastrar");
         System.out.println("2. Login");
-        System.out.println("3. Entrar sem Login (Apenas visualização)");
         System.out.println("0. Sair");
         System.out.print("Escolha uma opção: ");
     }
 
+    // Exibe o menu principal após o usuário ser autenticado
     private static void exibirMenuPrincipal() {
         int opcaoPrincipal;
         do {
@@ -91,16 +94,14 @@ public class Main {
                     break;
                 case 0:
                     System.out.println("Logout realizado. Retornando ao menu inicial.");
-                    usuarioLogado = null; // Garante o logout
+                    usuarioLogado = null; // garante o logout
                     break;
                 default:
                     System.out.println("Opção inválida. Tente novamente.");
             }
         } while (opcaoPrincipal != 0);
     }
-
-    // --- MÉTODOS DE INPUT/UTILIDADE ---
-
+    // Lê com segurança a escolha inteira do usuário; retorna -1 em caso de erro de conversão
     private static int obterEscolhaUsuario() {
         try {
             // Lê a linha completa
@@ -111,12 +112,12 @@ public class Main {
             return -1; // Opção inválida
         }
     }
-
     private static String obterTextoUsuario(String prompt) {
         System.out.print(prompt);
         return scanner.nextLine();
     }
 
+    // Exibe uma receita de forma legível no console, se não for nula
     private static void exibirReceita(Receita receita) {
 	    if (receita != null) {
 	        System.out.println("---------------------------------");
@@ -124,9 +125,7 @@ public class Main {
 	        System.out.println("---------------------------------");
 	    }
 	}
-
-    // --- MÉTODOS DE AUTENTICAÇÃO ---
-
+    // Realiza o cadastro do usuário. Delegar para UsuarioService que persiste via DAO.
     private static void cadastrarUsuario() {
         System.out.println("\n--- Cadastro de Usuário ---");
         String nome = obterTextoUsuario("Nome: ");
@@ -134,13 +133,11 @@ public class Main {
         String senha = obterTextoUsuario("Senha: ");
 
         if (usuarioService.cadastrarUsuario(nome, email, senha)) {
-           /* System.out.println("Usuário cadastrado com sucesso!");
-       */ } /*else {
-            // A mensagem de erro já é impressa pelo Service/DAO se o email for duplicado
-            System.out.println("Falha no cadastro. Verifique os dados.");
-        }*/
+           /* mensagem de sucesso comentada intencionalmente no código original */
+        } 
     }
 
+    // Realiza o login: solicita email+senha e pede ao UsuarioService para autenticar
     private static void autenticarUsuario() {
         System.out.println("\n--- Login ---");
         String email = obterTextoUsuario("Email: ");
@@ -157,9 +154,6 @@ public class Main {
             usuarioLogado = null;
         }
     }
-
-    // --- MÉTODOS DE CATEGORIA ---
-
     private static void menuCategorias() {
         int opcaoCat;
         do {
@@ -227,7 +221,7 @@ public class Main {
         System.out.print("ID da categoria a ser excluída: ");
         int id = obterEscolhaUsuario();
 
-        // Prevent deleting a category that has associated recipes
+        // Evita excluir categoria que tenha receitas associadas
         long lid = id;
         boolean hasAssociated = receitaService.listarReceitas().stream()
                 .anyMatch(r -> r.getCategoria() != null && r.getCategoria().getId() != null && r.getCategoria().getId().longValue() == lid);
@@ -242,9 +236,6 @@ public class Main {
             System.out.println("Falha ao remover categoria. Verifique se o ID existe.");
         }
     }
-
-    // --- MÉTODOS DE RECEITA ---
-
     private static void menuReceitas() {
         int opcaoReceita;
         do {
@@ -300,7 +291,7 @@ public class Main {
             return;
         }
 
-        // Ensure there is at least one category registered
+        // Garante que exista pelo menos uma categoria cadastrada
         List<Categoria> categorias = categoriaService.listarCategorias();
         if (categorias.isEmpty()) {
             System.out.println("Não há categorias cadastradas. Cadastre uma categoria antes de adicionar receitas.");
@@ -312,7 +303,7 @@ public class Main {
         String ingredientes = obterTextoUsuario("Ingredientes: ");
         String modoPreparo = obterTextoUsuario("Modo de Preparo: ");
 
-        // Require the user to select a valid category (or cancel)
+        // Exige que o usuário selecione uma categoria válida (ou cancele)
         listarCategorias();
         Categoria categoria = null;
         while (true) {
@@ -421,7 +412,7 @@ public class Main {
         String novosIngr = obterTextoUsuario("Novos Ingredientes (deixe vazio para manter): ");
         String novoModo = obterTextoUsuario("Novo Modo de Preparo (deixe vazio para manter): ");
 
-        // Category selection: 0 to keep current, otherwise must be a valid registered category
+        // Seleção de categoria: 0 para manter atual, caso contrário deve ser uma categoria cadastrada
         listarCategorias();
         System.out.println("Categoria atual: " + (receita.getCategoria() != null ? receita.getCategoria().getNome() : "Nenhuma"));
         System.out.print("ID da nova categoria (0 para manter atual): ");
@@ -467,9 +458,6 @@ public class Main {
             System.out.println("Falha ao remover receita (ID não encontrado).");
         }
     }
-
-    // --- MÉTODOS DE FAVORITOS ---
-
     private static void menuFavoritos() {
         int opcaoFav;
         do {
@@ -504,9 +492,6 @@ public class Main {
         }
         favoritas.forEach(Main::exibirReceita);
     }
-
-    // --- MÉTODOS DE EXPORTAÇÃO ---
-
     private static void menuExportarReceita() {
         if (usuarioLogado == null) {
             System.out.println("Acesso negado. É necessário estar logado para exportar por email.");
@@ -534,19 +519,20 @@ public class Main {
         exportarReceitaPorEmail(receita, destinatario);
     }
 
+    // Monta um corpo HTML simples e chama EmailSender.sendEmail
     private static void exportarReceitaPorEmail(Receita receita, String destinatario) {
         String assunto = "[Portfólio de Receitas] Sua Receita: " + receita.getNome();
 
         // Converte o formato da receita para HTML simples para o corpo do email
         String corpoHtml = "<html><body style='font-family: sans-serif;'>"
-	            + "<h2>" + receita.getNome() + "</h2>"
-	            + "<p><strong>Categoria:</strong> " + (receita.getCategoria() != null ? receita.getCategoria().getNome() : "Nenhuma") + "</p>"
-	            + "<h3>Ingredientes:</h3>"
-	            + "<pre>" + receita.getIngredientes() + "</pre>"
-	            + "<h3>Modo de Preparo:</h3>"
-	            + "<pre>" + receita.getModoPreparo() + "</pre>"
-	            + "<p><i>Esta receita foi exportada do Portfólio de Receitas.</i></p>"
-	            + "</body></html>";
+                + "<h2>" + receita.getNome() + "</h2>"
+                + "<p><strong>Categoria:</strong> " + (receita.getCategoria() != null ? receita.getCategoria().getNome() : "Nenhuma") + "</p>"
+                + "<h3>Ingredientes:</h3>"
+                + "<pre>" + receita.getIngredientes() + "</pre>"
+                + "<h3>Modo de Preparo:</h3>"
+                + "<pre>" + receita.getModoPreparo() + "</pre>"
+                + "<p><i>Esta receita foi exportada do Portfólio de Receitas.</i></p>"
+                + "</body></html>";
 
         if (EmailSender.sendEmail(destinatario, assunto, corpoHtml)) {
             System.out.println("Receita '" + receita.getNome() + "' exportada com sucesso para: " + destinatario);

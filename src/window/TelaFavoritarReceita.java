@@ -7,6 +7,10 @@ import javax.swing.*;
 import java.awt.*;
 import java.util.Optional;
 
+// TelaFavoritarReceita: painel para marcar e desmarcar uma receita como favorita.
+// - Permite buscar uma receita por ID (ReceitaDAO.buscar)
+// - Exibe o status atual (favorita ou não) e permite alternar o estado
+// - Persiste a alteração chamando ReceitaDAO.atualizar
 public class TelaFavoritarReceita extends JPanel {
 
 	private static final long serialVersionUID = 1L;
@@ -31,11 +35,11 @@ public class TelaFavoritarReceita extends JPanel {
 		gbc.fill = GridBagConstraints.HORIZONTAL;
         
         // Linha 1: Busca
-        gbc.gridx = 0; gbc.gridy = 0; pnlForm.add(new JLabel("ID da Receita:"), gbc);
+        gbc.gridx = 0; gbc.gridy = 0; pnlForm.add(new JLabel("ID da Receita:"));
         txtId = new JTextField(10);
-        gbc.gridx = 1; gbc.gridy = 0; pnlForm.add(txtId, gbc);
+        gbc.gridx = 1; gbc.gridy = 0; pnlForm.add(txtId);
         JButton btnBuscar = new JButton("BUSCAR");
-        gbc.gridx = 2; gbc.gridy = 0; pnlForm.add(btnBuscar, gbc);
+        gbc.gridx = 2; gbc.gridy = 0; pnlForm.add(btnBuscar);
 
         // Linha 2: Status e Alternar
         JPanel pnlStatus = new JPanel(new FlowLayout(FlowLayout.CENTER, 20, 0));
@@ -49,7 +53,7 @@ public class TelaFavoritarReceita extends JPanel {
         
         gbc.gridx = 0; gbc.gridy = 1; gbc.gridwidth = 3;
         gbc.weighty = 1.0; gbc.fill = GridBagConstraints.BOTH;
-        pnlForm.add(pnlStatus, gbc);
+        pnlForm.add(pnlStatus);
 
         add(pnlForm, BorderLayout.CENTER);
 
@@ -64,9 +68,11 @@ public class TelaFavoritarReceita extends JPanel {
         btnAlternar.addActionListener(e -> alternarStatus());
         btnVoltar.addActionListener(e -> parentFrame.trocarTela(new JPanel()));
         
+        // Atualiza a exibição inicial (mensagens e estado do botão)
         atualizarExibicaoInicial();
 	}
     
+    // Atualiza a interface conforme o estado atual da variável receitaEncontrada
     private void atualizarExibicaoInicial() {
         if (receitaEncontrada == null) {
             lblStatusAtual.setText("Busque uma receita pelo ID para ver o status.");
@@ -75,12 +81,14 @@ public class TelaFavoritarReceita extends JPanel {
         } else {
             String status = receitaEncontrada.isFavorita() ? "Sim ❤️" : "Não 🤍";
             String proximoStatus = receitaEncontrada.isFavorita() ? "NÃO FAVORITA" : "FAVORITA";
-            lblStatusAtual.setText("Receita **" + receitaEncontrada.getNome() + "** - FAVORITA: **" + status + "**");
+            // Mostra o nome e status atual para o usuário
+            lblStatusAtual.setText("Receita: " + receitaEncontrada.getNome() + " - FAVORITA: " + status);
             btnAlternar.setText("ALTERNAR PARA: " + proximoStatus);
             btnAlternar.setEnabled(true);
         }
     }
     
+    // Busca a receita informada pelo ID e atualiza o painel com as informações
     private void buscarReceita() {
         receitaEncontrada = null;
         try {
@@ -98,6 +106,7 @@ public class TelaFavoritarReceita extends JPanel {
         atualizarExibicaoInicial();
     }
 
+    // Alterna o status de favorita da receita carregada e persiste a alteração
     private void alternarStatus() {
         if (receitaEncontrada != null) {
             try {

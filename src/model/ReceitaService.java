@@ -6,7 +6,11 @@ import java.util.Optional;
 
 import persistence.ReceitaDAO;
 
-//a classe ReceitaService gerencia as operações relacionadas às receitas
+// Service layer for Receita. Encapsula regras de negócio e validações antes de delegar ao DAO.
+// Responsabilidades principais:
+// - Garantir nomes únicos de receitas
+// - Fornecer métodos para adicionar, listar, buscar, atualizar, remover e marcar favoritas
+// - Manter a persistência através de ReceitaDAO
 public class ReceitaService {
 
     private ReceitaDAO receitaDAO;
@@ -15,10 +19,11 @@ public class ReceitaService {
         this.receitaDAO = new ReceitaDAO();
     }
 
+    // Tenta adicionar uma nova receita. Retorna a receita criada ou null em caso de falha (ex.: nome duplicado).
     public Receita adicionarReceita(String nome, String ingredientes, String modoPreparo, Categoria categoria) {
         if (nomeExiste(nome)) {
             System.out.println("Erro: Já existe uma receita com o nome '" + nome + "'.");
-            return null;
+            return null; 
         }
 
         Receita novaReceita = new Receita(null, nome, ingredientes, modoPreparo, categoria);
@@ -31,19 +36,19 @@ public class ReceitaService {
         }
     }
 
-    //retorna uma lista com todas as receitas cadastradas
+    // Retorna todas as receitas (encapsula retorno nulo do DAO em lista vazia)
     public List<Receita> listarReceitas() {
         List<Receita> lista = receitaDAO.buscarTodos();
         return lista != null ? lista : new ArrayList<>();
     }
 
-    //buscando uma receita pelo seu id
+    // Busca uma receita por id
     public Optional<Receita> buscarReceitaPorId(long id) {
         Receita r = receitaDAO.buscar(id);
         return Optional.ofNullable(r);
     }
 
-    //marca/desmarca uma receita como favorita
+    // Marca/desmarca uma receita como favorita e persiste a mudança
     public boolean marcarReceitaComoFavorita(long id, boolean favorita) {
         Optional<Receita> receitaOpt = buscarReceitaPorId(id);
         if (receitaOpt.isPresent()) {
@@ -55,7 +60,7 @@ public class ReceitaService {
         return false;
     }
 
-    //lista todas as receitas marcadas como favoritas
+    // Retorna somente as receitas marcadas como favoritas
     public List<Receita> listarReceitasFavoritas() {
         List<Receita> favoritas = new ArrayList<>();
         for (Receita r : listarReceitas()) {
@@ -66,7 +71,7 @@ public class ReceitaService {
         return favoritas;
     }
 
-    //atualizando receita
+    // Atualiza campos de uma receita existente. Retorna true se a atualização ocorreu com sucesso.
     public boolean atualizarReceita(long id, String novoNome, String novosIngredientes, String novoModoPreparo, Categoria novaCategoria) {
         Optional<Receita> receitaOpt = buscarReceitaPorId(id);
         if (receitaOpt.isPresent()) {
@@ -92,7 +97,7 @@ public class ReceitaService {
         return false;
     }
 
-    //removendo receita
+    // Remove uma receita pelo id
     public boolean removerReceita(long id) {
         Optional<Receita> r = buscarReceitaPorId(id);
         if (r.isPresent()) {
@@ -102,13 +107,13 @@ public class ReceitaService {
         return false;
     }
 
-    //verifica se já existe uma receita com o nome fornecido
+    // Verifica se já existe receita com nome exatamente igual (case-insensitive)
     public boolean nomeExiste(String nome) {
         if (nome == null) return false;
         return receitaDAO.buscarPorNomeExato(nome).isPresent();
     }
 
-    //pesquisando receita por nome
+    // Pesquisa receitas cujo nome contenha o termo (case-insensitive)
     public List<Receita> pesquisarReceitaPorNome(String termo) {
         return receitaDAO.buscarPorNome(termo);
     }

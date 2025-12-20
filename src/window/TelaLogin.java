@@ -17,7 +17,10 @@ import javax.swing.JTextField;
 import javax.swing.border.EmptyBorder;
 import java.awt.Font;
 
-// CORRIGIDO: Deve estender JPanel e receber o parent
+// TelaLogin: JPanel responsável pela autenticação do usuário.
+// - Apresenta campos para e‑mail e senha e botões de Login, Limpar e Voltar
+// - Consulta UsuarioDAO.buscarPorEmail(email) para localizar usuário e compara a senha
+// - Observação de segurança: a comparação atual usa texto plano; em produção use hashing seguro (bcrypt/argon2)
 public class TelaLogin extends JPanel { 
 
 	private static final long serialVersionUID = 1L;
@@ -25,7 +28,7 @@ public class TelaLogin extends JPanel {
 	private JTextField txtEmail;
 	private JPasswordField passwordField;
 
-	// CONSTRUTOR CORRIGIDO: Recebe a JanelaPrincipal
+	// Construtor: recebe a janela principal para poder trocar telas
 	public TelaLogin(JanelaPrincipal parent) {
         this.parentFrame = parent;
         
@@ -98,7 +101,7 @@ public class TelaLogin extends JPanel {
         
         // --- LÓGICA FUNCIONAL ---
         
-        // 1. Ação Login
+        // 1. Ação Login: busca usuário por email e compara a senha informada
         btnLogin.addActionListener(e -> {
             String email = txtEmail.getText();
             String senhaDigitada = new String(passwordField.getPassword());
@@ -114,11 +117,11 @@ public class TelaLogin extends JPanel {
 
                 if (usuarioOpt.isPresent()) {
                     Usuario usuario = usuarioOpt.get();
-                    // NOTA: Em um app real, compare o hash da senha!
+                    // NOTA: Em um app real, compare o hash da senha em vez de texto plano
                     if (usuario.getSenha().equals(senhaDigitada)) { 
                         JOptionPane.showMessageDialog(this, "Login efetuado com sucesso!\nBem-vindo(a), " + usuario.getNome(), "Sucesso", JOptionPane.INFORMATION_MESSAGE);
                         parentFrame.trocarTela(new JPanel()); // Tela inicial após login
-                        // Aqui você deve guardar o usuário logado em algum lugar
+                        // Aqui seria necessário armazenar o usuário logado no contexto da aplicação
                     } else {
                         JOptionPane.showMessageDialog(this, "Senha incorreta.", "Erro", JOptionPane.ERROR_MESSAGE);
                     }
@@ -130,13 +133,13 @@ public class TelaLogin extends JPanel {
             }
         });
         
-        // 2. Ação Limpar
+        // 2. Ação Limpar: limpa campos de entrada
         btnLimpar.addActionListener(e -> {
             txtEmail.setText("");
             passwordField.setText("");
         });
         
-        // 3. Ação Voltar
+        // 3. Ação Voltar: retorna a tela principal
         btnVoltar.addActionListener(e -> parentFrame.trocarTela(new JPanel()));
 
 	}
